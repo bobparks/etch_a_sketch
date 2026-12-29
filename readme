@@ -64,7 +64,7 @@ If the mv line says "No such file", the download went somewhere else, so drag et
 
 Whenever you come back to this in a new Terminal window, run cd ~/etch first.
 
-This seems good, right?
+"This seems good, right?"
 
 MacBook-Pro-5:etch robertparks$ python3 -m venv venv
 MacBook-Pro-5:etch robertparks$ venv/bin/pip install pyserial
