@@ -1,0 +1,47 @@
+The official GRBL isn't in the Library Manager, so skip anything listed there. If you already installed one, remove it first, because a second copy can cause compile errors.
+
+Install the official one by hand (for Arduino IDE 2.x):
+
+Go to gnea/grbl (https://github.com/gnea/grbl) on GitHub, click the green Code button, then Download ZIP, and unzip it.
+Open the unzipped grbl-master folder and find the folder inside it named just grbl.
+Copy that inner grbl folder into your Arduino libraries folder, usually Documents/Arduino/libraries on a Mac. If it isn't there, check "Sketchbook location" in the IDE's settings, and create libraries if needed.
+Restart the IDE and open File > Examples > grbl > grblUpload. Don't edit it.
+Choose Arduino Uno as the board, pick its port, and click Upload.
+
+Then open the Serial Monitor at 115200 and look for the Grbl 1.1 greeting.
+
+If you follow GRBL's own instructions (https://github.com/gnea/grbl/wiki/Compiling-Grbl), don't use the "Flashing Grbl to an Arduino" link. In the copy I read, it pointed to a Windows installer on an unrelated GitHub account. You don't need it.
+
+The Python sender is ready, with slack correction and a test square. It has only been tested against a simulated GRBL board so far, so your Uno will be the first real test.
+
+Once GRBL is uploaded, close the Serial Monitor. Then, in Terminal, go to the folder where you saved the file and run:
+
+python3 -m venv venv
+venv/bin/pip install pyserial
+venv/bin/python etch.py check
+
+It should end with "GRBL accepted every line. Nothing moved." No motors are needed for this.
+
+Before you draw with the motors, measure your screen. The script limits drawings to 140 x 90 mm, which is a guess at the safe area.
+
+I'm just saving the GRBL setup notes to the project's memory, so we can pick up from here next time.
+
+"OK, I got the Grbl 1.1 greeting on serial, so it looks like I'm all set, but in Uploading the sketch, I go this message, below. Will the UNO with the GRBL code on it have enough memory for the code we need to add during the project? Also, I have plenty of different kinds of Arduino's sitting around, like ones with more memory. Would they be better?
+
+Sketch uses 29738 bytes (92%) of program storage space. Maximum is 32256 bytes.
+Global variables use 1633 bytes (79%) of dynamic memory, leaving 415 bytes for local variables. Maximum is 2048 bytes.
+Low memory available, stability problems may occur."
+
+Congrats on the greeting! Yes, the Uno has enough memory, because we don't plan to add any code to it. GRBL is the only thing that runs there. The drawing code and slack correction run on your Mac, and the Uno receives the drawing a line at a time, so even a huge drawing won't fill it up.
+
+That warning is normal for GRBL. It was written to nearly fill an Uno, and it sets aside most of its memory up front, so the usage shouldn't creep up as it draws.
+
+I'd stick with the Uno. The official GRBL is written for the Uno's chip, and the CNC Shield V3 is laid out for its pins. A Mega needs a separate version of GRBL and different wiring, and it wouldn't draw any better. A bigger board would only make sense if we later wanted extras on the Arduino itself, like Wi-Fi, a screen or drawing from an SD card.
+
+Next step: close the Serial Monitor, since only one program can use the port at a time. Then run this in Terminal, from the folder where you saved etch.py:
+
+python3 -m venv venv
+venv/bin/pip install pyserial
+venv/bin/python etch.py check
+
+You don't need motors for this. It should end with "GRBL accepted every line. Nothing moved." If you see anything else, paste it here.
