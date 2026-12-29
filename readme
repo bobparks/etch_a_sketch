@@ -45,3 +45,73 @@ venv/bin/pip install pyserial
 venv/bin/python etch.py check
 
 You don't need motors for this. It should end with "GRBL accepted every line. Nothing moved." If you see anything else, paste it here.
+
+"I didn't see where you told me to save etch.py. Was that earlier in our conversation?"
+
+No, you didn't miss it. I attached the file last night but never said where to save it. Here it is again.
+
+Download etch.py from this message. It should land in your Downloads folder.
+Open Terminal and paste this, which makes an etch folder in your home folder and moves the file there:
+mkdir -p ~/etch
+mv ~/Downloads/etch.py ~/etch/
+cd ~/etch
+With the Serial Monitor closed and the Uno plugged in, run:
+python3 -m venv venv
+venv/bin/pip install pyserial
+venv/bin/python etch.py check
+
+If the mv line says "No such file", the download went somewhere else, so drag etch.py into the etch folder in Finder instead. If your Mac offers to install developer tools at the python3 line, accept, then run that step again.
+
+Whenever you come back to this in a new Terminal window, run cd ~/etch first.
+
+This seems good, right?
+
+MacBook-Pro-5:etch robertparks$ python3 -m venv venv
+MacBook-Pro-5:etch robertparks$ venv/bin/pip install pyserial
+Collecting pyserial
+  Downloading pyserial-3.5-py2.py3-none-any.whl.metadata (1.6 kB)
+Downloading pyserial-3.5-py2.py3-none-any.whl (90 kB)
+Installing collected packages: pyserial
+Successfully installed pyserial-3.5
+
+[notice] A new release of pip is available: 24.2 -> 26.3.1
+[notice] To update, run: python3.12 -m pip install --upgrade pip
+MacBook-Pro-5:etch robertparks$ venv/bin/python etch.py check
+Connected to Grbl 1.1h on /dev/cu.usbmodem21201
+Sent 6 of 6 lines
+Waiting for the last moves to finish...
+GRBL accepted every line. Nothing moved.
+MacBook-Pro-5:etch robertparks$
+
+Yes, that's exactly right! Your Mac found the Uno, and GRBL accepted every line, so the software link works on the real board. You can ignore the pip notice.
+
+Next up is the hardware. Two things would help me with the next steps:
+
+Screen size: how wide and tall is the drawable area, in mm? The script's 140 x 90 mm limit is still a guess.
+Parts: which motors, motor drivers, shield and power supply do you have so far, if any?
+
+Once I know the parts, I can walk you through wiring them and getting the first motor to turn. If you start before then, keep the 12V supply off whenever you plug in or unplug a motor, because doing it with the power on can kill the driver.
+
+Let's go with your 140 x 90 mm. That's what it looks like from measuring screen, but I dont want to open the toy and try it out until my friends are read to work on this.
+Here are the other parts I bought (coming today):
+
+2 x STEPPERONLINE Nema 17 Stepper Motor Bipolar 1.5A 42Ncm 42x42x38mm 1.8deg 4 Wires with 1m Cable and Connector (3 Pack)
+BIGTREETECH TMC2209 V1.3 UART Stepper Motor Driver 2.8A Peak Stepstick Silent Driver for Manta M8P, Octopus V1.1, Octopus Pro, SKR 3, SKR V1.4 Turbo, SKR Pro V1.2 3D Printer Control Board (2 PCS)
+
+Good choices, those motors and drivers will work well together. We'll stay with 140 x 90 mm, which the script already uses, and leave the toy alone until your friends are ready.
+
+Do you already have these? They weren't on your list:
+
+CNC Shield V3 for the Uno, with its small jumper caps. The drivers plug into it.
+12V DC power supply, 3A or more (5A gives you some headroom). USB can't power the motors.
+A way to join the motors to the knobs, and a frame to hold them. The motor shafts should be 5 mm, but check the listing. This part can wait for your friends, since the fit depends on the toy.
+
+With the shield and power supply, you can get both motors spinning on the table without touching the toy.
+
+When the drivers arrive:
+
+Match the pin labels on the driver to the labels on the shield, especially EN and GND. Don't go by where the little adjustment screw sits, because it varies between drivers. A backwards driver usually burns out.
+Stick on the heatsinks if they come with some, without touching the metal pins.
+Don't connect 12V yet. We need to set the jumpers first, then the motor current as soon as it's powered, before attaching a motor.
+
+Tell me which of those you have, and I'll write up the bench test step by step.
